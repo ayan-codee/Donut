@@ -1,15 +1,16 @@
 import React from 'react'
+import { Link } from 'react-router'
 
 const WhyChooseUs = () => {
   return (
      <section id="about" className="py-28">
 
           <div className="mb-16 text-center">
-            <h2 className="text-5xl font-light md:text-7xl">
+            <h2 className="text-4xl font-light md:text-7xl">
               Why choose <span className="italic text-[#FF4FA3]">Us?</span>
             </h2>
 
-            <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-gray-600">
+            <p className="mx-auto mt-6 max-w-lg text-lg text-gray-600">
               From classic warm glazed rings to modern gourmet creations,
               our menu is designed to satisfy your sweet tooth.
             </p>
@@ -37,9 +38,9 @@ const WhyChooseUs = () => {
                 time-honored rising techniques to achieve that signature texture.
               </p>
 
-              <a href="#products" className="mt-8 w-fit rounded-full border border-[#FF4FA3] px-7 py-3 text-[#FF4FA3] transition hover:bg-[#FF4FA3] hover:text-white">
+              <Link to="/products" className="mt-8 w-fit rounded-full border border-[#FF4FA3] px-7 py-3 text-[#FF4FA3] transition hover:bg-[#FF4FA3] hover:text-white">
                 View Menu →
-              </a>
+              </Link>
             </div>
           </div>
 
@@ -54,11 +55,12 @@ const WhyChooseUs = () => {
               <p className="mt-6 text-lg leading-relaxed text-gray-600">
                 We use only the finest locally sourced dairy, real fruit
                 purees, and organic flour to create our signature treats.
+                We carefully mix premium ingredients and apply time honored rising.
               </p>
 
-              <a href="#products" className="mt-8 w-fit rounded-full border border-[#FF4FA3] px-7 py-3 text-[#FF4FA3] transition hover:bg-[#FF4FA3] hover:text-white">
+              <Link to="/products" className="mt-8 w-fit rounded-full border border-[#FF4FA3] px-7 py-3 text-[#FF4FA3] transition hover:bg-[#FF4FA3] hover:text-white">
                 View Menu →
-              </a>
+              </Link>
             </div>
 
             <div className="overflow-hidden rounded-3xl">

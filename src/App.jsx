@@ -5,16 +5,21 @@ import Footer from './Components/Footer'
 import { BrowserRouter, Route, Routes } from 'react-router'
 import About from './Components/About/About'
 import Products from './Components/Products/Product'
+import Services from './Components/Services/Services'
+import Contact from './Components/Contact/Contact'
+import Scroller from './Components/Scroller'
 
 const App = () => {
   return (
    <BrowserRouter>
+   <Scroller/>
       <Navbar/>
    <Routes>
     <Route path='/' element={<Home/>}/>
     <Route path='/about' element={<About/>}/>
     <Route path='/products' element={<Products/>}/>
-     
+    <Route path='/services' element={<Services/>}/>
+    <Route path='/contact' element={<Contact/>}/>
    </Routes>
       <Footer/>
     </BrowserRouter>

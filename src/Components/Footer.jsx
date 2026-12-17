@@ -1,3 +1,5 @@
+import { Link } from "react-router";
+
 function Footer() {
   return (
       <footer className="bg-[#000000] px-6 pt-16 pb-8 text-white">
@@ -17,10 +19,10 @@ function Footer() {
         </h3>
 
         <div className="flex flex-col gap-3 text-white/70">
-          <a href="#" className="transition hover:text-[#FF4FA3]">Instagram ↗</a>
-          <a href="#" className="transition hover:text-[#FF4FA3]">Facebook ↗</a>
-          <a href="#" className="transition hover:text-[#FF4FA3]">TikTok ↗</a>
-          <a href="#" className="transition hover:text-[#FF4FA3]">Pinterest ↗</a>
+          <Link to="https://www.instagram.com/" className="transition hover:text-[#FF4FA3]">Instagram ↗</Link>
+          <Link to="https://www.facebook.com/" className="transition hover:text-[#FF4FA3]">Facebook ↗</Link>
+          <Link to="https://www.tiktok.com/" className="transition hover:text-[#FF4FA3]">TikTok ↗</Link>
+          <Link to="https://www.pinterest.com/" className="transition hover:text-[#FF4FA3]">Pinterest ↗</Link>
         </div>
       </div>
 

@@ -19,16 +19,10 @@ export default function Home() {
       <PopularProduct/>
       <WhyChooseUs/>
       <CTA/>
-
       </main>
 
 
-      <style>{`
-        @keyframes float {
-          0%, 100% { transform: translateY(0); }
-          50% { transform: translateY(-20px) rotate(5deg); }
-        }
-      `}</style>
+    
 
     </div>
   );

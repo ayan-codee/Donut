@@ -1,10 +1,12 @@
 
+import { Link } from "react-router";
+
 export default function About() {
   return (
     <main className="bg-[#FFF0F6] text-[#1a1a1a]">
 
       {/* Our Story */}
-      <section className="px-6 py-24">
+      <section className="px-6 py-24 mt-10">
         <div className="mx-auto grid max-w-7xl items-center gap-16 lg:grid-cols-2">
 
           <div>
@@ -26,17 +28,17 @@ export default function About() {
               Every bite is a balance of crunch, fluff, and magic.
             </p>
 
-            <a
-              href="/products"
+            <Link
+              to="/products"
               className="mt-9 inline-block rounded-full bg-[#FF4FA3] px-9 py-4 font-semibold text-white transition duration-300 hover:-translate-y-1 hover:bg-[#1a1a1a]"
             >
               Explore Our Donuts
-            </a>
+            </Link>
           </div>
 
           <div className="relative">
             <img
-              src="/images/about-img-1.webp"
+              src="/images/about-img-2.webp"
               alt="Freshly made donuts"
               className="relative z-10 h-[420px] w-full rounded-[35px] object-cover sm:h-[550px]"
             />
@@ -69,9 +71,9 @@ export default function About() {
             </h2>
           </div>
 
-          <div className="grid auto-rows-[280px] gap-5 md:grid-cols-3">
+          <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
 
-            <div className="group relative overflow-hidden rounded-[30px] bg-[#1a1a1a] p-8 text-white transition duration-500 hover:-translate-y-2 md:col-span-2">
+            <div className="group   rounded-[30px] bg-[#1a1a1a] p-8 text-white transition duration-500 hover:-translate-y-2 md:col-span-2">
               <span className="text-xs font-bold tracking-[3px] text-[#FF4FA3]">
                 01 / THE CRAFT
               </span>
@@ -212,12 +214,12 @@ export default function About() {
                 every single donut.
               </p>
 
-              <a
-                href="/products"
+              <Link
+                to="/products"
                 className="mt-8 inline-block border-b-2 border-[#FF4FA3] pb-2 font-semibold transition hover:text-[#FF4FA3]"
               >
                 Discover Our Menu ↗
-              </a>
+              </Link>
             </div>
 
             <img

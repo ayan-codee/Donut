@@ -1,5 +1,6 @@
 
 import { useState } from "react";
+import { Link } from "react-router";
 
 const products = [
   {
@@ -7,7 +8,7 @@ const products = [
     name: "Dark Chocolate",
     category: "Chocolate",
     price: 249,
-    image: "/assets/images/donut5-removebg-preview.png",
+    image: "/images/donut5-removebg-preview.png",
     color: "bg-[#F4E5DD]",
     tag: "BEST SELLER",
   },
@@ -16,7 +17,7 @@ const products = [
     name: "Blueberry Bliss",
     category: "Fruity",
     price: 279,
-    image: "/assets/images/donut2.png",
+    image: "/images/donut2.png",
     color: "bg-[#E9E5FA]",
     tag: "POPULAR",
   },
@@ -25,7 +26,7 @@ const products = [
     name: "Bubble Gum",
     category: "Special",
     price: 259,
-    image: "/assets/images/donut4.png",
+    image: "/images/donut4.png",
     color: "bg-[#FCE2E7]",
     tag: "NEW",
   },
@@ -34,7 +35,7 @@ const products = [
     name: "Pistachio Dream",
     category: "Special",
     price: 299,
-    image: "/assets/images/donut3.png",
+    image: "/images/donut3.png",
     color: "bg-[#E6F0E2]",
     tag: "CHEF'S PICK",
   },
@@ -72,10 +73,9 @@ export default function Products() {
               Made fresh, made happy
             </span>
 
-            <h1 className="mt-8 text-6xl leading-[1.05] font-light tracking-tight sm:text-7xl lg:text-[82px]">
-              Taste That
-              <br />
-              Defines
+            <h1 className="mt-8 text-5xl leading-[1.05] font-light tracking-tight sm:text-7xl lg:text-[82px]">
+              Taste That says
+              
               <br />
               <span className="font-serif italic text-[#FF4FA3]">
                 Who We Are.
@@ -89,35 +89,22 @@ export default function Products() {
             </p>
 
             <div className="mt-9 flex flex-wrap items-center gap-4">
-              <a
-                href="#products"
+              <Link
+                to="/products#products"
                 className="rounded-full bg-[#FF4FA3] px-8 py-4 text-sm font-semibold text-white transition hover:-translate-y-1 hover:bg-[#2D2D2D]"
               >
                 Explore Collection ↗
-              </a>
+              </Link>
 
-              <a
-                href="/about"
+              <Link
+                to="/about"
                 className="rounded-full border border-[#2D2D2D]/20 px-8 py-4 text-sm font-semibold transition hover:border-[#FF4FA3] hover:text-[#FF4FA3]"
               >
                 Our Story
-              </a>
+              </Link>
             </div>
 
-            <div className="mt-14 flex gap-10 border-t border-[#2D2D2D]/10 pt-7">
-              <div>
-                <h3 className="text-2xl font-semibold">Fresh</h3>
-                <p className="mt-1 text-xs text-[#888]">Every single day</p>
-              </div>
-              <div>
-                <h3 className="text-2xl font-semibold">100%</h3>
-                <p className="mt-1 text-xs text-[#888]">Made with love</p>
-              </div>
-              <div>
-                <h3 className="text-2xl font-semibold">4+</h3>
-                <p className="mt-1 text-xs text-[#888]">Unique flavors</p>
-              </div>
-            </div>
+        
           </div>
 
           <div className="relative mx-auto flex h-[420px] w-full max-w-[550px] items-center justify-center sm:h-[550px]">
@@ -127,26 +114,12 @@ export default function Products() {
             <div className="absolute h-[260px] w-[260px] rounded-full bg-[#FF4FA3]/10 blur-3xl sm:h-[350px] sm:w-[350px]" />
 
             <img
-              src="/assets/images/donut2.png"
+              src="/images/servic2.png"
               alt="Featured donut"
-              className="relative z-10 w-[75%] max-w-[400px] drop-shadow-2xl transition duration-700 hover:rotate-12 hover:scale-105"
+              className="relative z-10 h-[420px] w-full rounded-[35px] object-cover sm:h-[550px]"
             />
 
-            <div className="absolute left-0 top-12 z-20 rounded-2xl bg-white px-5 py-4 shadow-xl sm:left-2">
-              <p className="text-[10px] font-bold tracking-[2px] text-[#FF4FA3]">
-                OUR SPECIALITY
-              </p>
-              <p className="mt-1 text-sm font-semibold">
-                Freshly Glazed.
-              </p>
-            </div>
 
-            <div className="absolute bottom-10 right-0 z-20 rounded-2xl bg-white px-5 py-4 shadow-xl sm:right-2">
-              <p className="text-xs text-[#888]">A little happiness</p>
-              <p className="mt-1 text-lg font-bold">
-                In every bite <span className="text-[#FF4FA3]">♡</span>
-              </p>
-            </div>
 
           </div>
         </div>
@@ -174,9 +147,6 @@ export default function Products() {
               </p>
             </div>
 
-            <div className="rounded-full bg-[#FFF0F6] px-5 py-3 text-sm font-semibold">
-              <span className="text-[#FF4FA3]">{cart.length}</span> Items in cart
-            </div>
           </div>
 
           {/* Filters */}
@@ -184,6 +154,7 @@ export default function Products() {
             {categories.map((category) => (
               <button
                 key={category}
+                type="button"
                 onClick={() => setActiveCategory(category)}
                 className={`rounded-full border px-6 py-3 text-sm font-medium transition ${
                   activeCategory === category
@@ -217,6 +188,7 @@ export default function Products() {
                   />
 
                   <button
+                    type="button"
                     onClick={() => addToCart(product)}
                     aria-label={`Add ${product.name} to cart`}
                     className="absolute bottom-5 right-5 flex h-12 w-12 items-center justify-center rounded-full bg-white text-xl shadow-lg transition hover:bg-[#FF4FA3] hover:text-white"
@@ -241,6 +213,7 @@ export default function Products() {
                 </div>
 
                 <button
+                  type="button"
                   onClick={() => addToCart(product)}
                   className="mt-5 w-full rounded-full border border-[#2D2D2D]/15 py-3 text-sm font-semibold transition hover:border-[#FF4FA3] hover:bg-[#FF4FA3] hover:text-white"
                 >

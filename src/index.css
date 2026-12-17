@@ -1,8 +1,12 @@
 @import "tailwindcss";
+html {
+  scroll-behavior: smooth;
+}
+
 
 @font-face {
   font-family: 'italic';
-  src: url('./Fonts/italic.woff2') format('woff2'),
+  src: url('/Fonts/italic.woff2') format('woff2'),
 }
 body{
   font-family: 'SecondaryFont';
