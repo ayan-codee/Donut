@@ -1,0 +1,39 @@
+[
+    {
+    "id": 1,
+    "name": "Dark Chocolate",
+    "category": "Chocolate",
+    "price": 249,
+    "image": "/images/donut5-removebg-preview.png",
+    "color": "bg-[#F4E5DD]",
+    "tag": "BEST SELLER"
+  },
+  {
+    "id": 2,
+    "name": "Blueberry Bliss",
+    "category": "Fruity",
+    "price": 279,
+    "image": "/images/donut2.png",
+    "color": "bg-[#E9E5FA]",
+    "tag": "POPULAR"
+  },
+  {
+    "id": 3,
+    "name": "Bubble Gum",
+    "category": "Special",
+    "price": 259,
+    "image": "/images/donut4.png",
+    "color": "bg-[#FCE2E7]",
+    "tag": "NEW"
+  },
+  {
+    "id": 4,
+    "name": "Pistachio Dream",
+    "category": "Special",
+    "price": 299,
+    "image": "/images/donut3.png",
+    "color": "bg-[#E6F0E2]",
+    "tag": "CHEF'S PICK"
+  }
+  
+]

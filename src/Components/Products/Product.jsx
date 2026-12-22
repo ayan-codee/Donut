@@ -1,62 +1,21 @@
 
-import { useState } from "react";
+import { useContext, useState } from "react";
 import { Link } from "react-router";
-
-const products = [
-  {
-    id: 1,
-    name: "Dark Chocolate",
-    category: "Chocolate",
-    price: 249,
-    image: "/images/donut5-removebg-preview.png",
-    color: "bg-[#F4E5DD]",
-    tag: "BEST SELLER",
-  },
-  {
-    id: 2,
-    name: "Blueberry Bliss",
-    category: "Fruity",
-    price: 279,
-    image: "/images/donut2.png",
-    color: "bg-[#E9E5FA]",
-    tag: "POPULAR",
-  },
-  {
-    id: 3,
-    name: "Bubble Gum",
-    category: "Special",
-    price: 259,
-    image: "/images/donut4.png",
-    color: "bg-[#FCE2E7]",
-    tag: "NEW",
-  },
-  {
-    id: 4,
-    name: "Pistachio Dream",
-    category: "Special",
-    price: 299,
-    image: "/images/donut3.png",
-    color: "bg-[#E6F0E2]",
-    tag: "CHEF'S PICK",
-  },
-];
+import { AllContext } from "../Context";
 
 const categories = ["All", "Chocolate", "Fruity", "Special"];
 
 export default function Products() {
   const [activeCategory, setActiveCategory] = useState("All");
-  const [cart, setCart] = useState([]);
+
+  const {addToCart, Products, toast,showToast} = useContext(AllContext);
 
   const filteredProducts =
     activeCategory === "All"
-      ? products
-      : products.filter(
+      ? Products
+      : Products.filter(
           (product) => product.category === activeCategory
         );
-
-  const addToCart = (product) => {
-    setCart((prev) => [...prev, product]);
-  };
 
   return (
     <main className="overflow-hidden bg-[#FFF0F6] text-[#2D2D2D]">
@@ -114,7 +73,7 @@ export default function Products() {
             <div className="absolute h-[260px] w-[260px] rounded-full bg-[#FF4FA3]/10 blur-3xl sm:h-[350px] sm:w-[350px]" />
 
             <img
-              src="/images/servic2.png"
+              src="/images/servic.png"
               alt="Featured donut"
               className="relative z-10 h-[420px] w-full rounded-[35px] object-cover sm:h-[550px]"
             />
@@ -189,7 +148,10 @@ export default function Products() {
 
                   <button
                     type="button"
-                    onClick={() => addToCart(product)}
+                    onClick={() => {
+                      addToCart(product)
+                      showToast()
+                    }}
                     aria-label={`Add ${product.name} to cart`}
                     className="absolute bottom-5 right-5 flex h-12 w-12 items-center justify-center rounded-full bg-white text-xl shadow-lg transition hover:bg-[#FF4FA3] hover:text-white"
                   >
@@ -231,6 +193,10 @@ export default function Products() {
 
         </div>
       </section>
+       <div className={`bg-green-700 min-w-30 transition-all  duration-300 ease-out flex items-center justify-center p-5 px-7 rounded-full fixed z-100 bottom-8 right-8
+          ${toast?.open ? "opacity-100 translate-y-0" : "opacity-0 translate-y-100"}`}>
+            <h2 className='text-xl  text-white'>{toast?.msg}</h2>
+          </div>
 
    
     </main>

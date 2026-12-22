@@ -1,45 +1,12 @@
-import React from 'react'
+import React, { useContext } from 'react'
 import { Link } from 'react-router'
- const products = [
-  {
-    id: 1,
-    name: "Dark Chocolate",
-    category: "Chocolate",
-    price: 249,
-    image: "/images/donut5-removebg-preview.png",
-    color: "bg-[#F4E5DD]",
-    tag: "BEST SELLER",
-  },
-  {
-    id: 2,
-    name: "Blueberry Bliss",
-    category: "Fruity",
-    price: 279,
-    image: "/images/donut2.png",
-    color: "bg-[#E9E5FA]",
-    tag: "POPULAR",
-  },
-  {
-    id: 3,
-    name: "Bubble Gum",
-    category: "Special",
-    price: 259,
-    image: "/images/donut4.png",
-    color: "bg-[#FCE2E7]",
-    tag: "NEW",
-  },
-  {
-    id: 4,
-    name: "Pistachio Dream",
-    category: "Special",
-    price: 299,
-    image: "/images/donut3.png",
-    color: "bg-[#E6F0E2]",
-    tag: "CHEF'S PICK",
-  },
-];
+import { AllContext } from '../Context';
+
+
 
 const PopularProduct = () => {
+  const { addToCart, Products, toast} = useContext(AllContext); 
+
   return (
       <section id="products" className="py-20 mt-10">
 
@@ -53,7 +20,7 @@ const PopularProduct = () => {
 
           <div className="flex flex-wrap justify-center gap-10">
             <div className="mt-10 grid gap-7 sm:grid-cols-2 lg:grid-cols-4">
-            {products.map((product) => (
+            {Products.map((product) => (
               <div
                 key={product.id}
                 className="group"
@@ -98,7 +65,9 @@ const PopularProduct = () => {
 
                 <button
                   type="button"
-                  onClick={() => addToCart(product)}
+                  onClick={() =>{
+                    addToCart(product)
+                  }} 
                   className="mt-5 w-full rounded-full border border-[#2D2D2D]/15 py-3 text-sm font-semibold transition hover:border-[#FF4FA3] hover:bg-[#FF4FA3] hover:text-white"
                 >
                   Add to Cart
@@ -107,6 +76,12 @@ const PopularProduct = () => {
             ))}
           </div>
           </div>
+          
+          <div className={`bg-green-700 min-w-30 transition-all  duration-300 ease-out flex items-center justify-center p-5 px-7 rounded-full fixed z-100 bottom-8 right-8
+          ${toast?.open ? "opacity-100 translate-y-0" : "opacity-0 translate-y-100"}`}>
+            <h2 className='text-xl  text-white'>{toast?.msg}</h2>
+          </div>
+          
         </section>
   )
 }

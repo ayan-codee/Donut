@@ -8,20 +8,25 @@ import Products from './Components/Products/Product'
 import Services from './Components/Services/Services'
 import Contact from './Components/Contact/Contact'
 import Scroller from './Components/Scroller'
+import Cart from './Components/Cart'
+import Context from './Components/Context'
 
 const App = () => {
   return (
    <BrowserRouter>
-   <Scroller/>
-      <Navbar/>
-   <Routes>
-    <Route path='/' element={<Home/>}/>
-    <Route path='/about' element={<About/>}/>
-    <Route path='/products' element={<Products/>}/>
-    <Route path='/services' element={<Services/>}/>
-    <Route path='/contact' element={<Contact/>}/>
-   </Routes>
-      <Footer/>
+   <Context>
+      <Scroller/>
+       <Navbar/>
+              <Routes>
+                <Route path='/' element={<Home/>}/>
+                <Route path='/about' element={<About/>}/>
+                <Route path='/products' element={<Products/>}/>
+                <Route path='/services' element={<Services/>}/>
+                <Route path='/contact' element={<Contact/>}/>
+                <Route path='/cart' element={<Cart/>}/>
+              </Routes>
+        <Footer/>
+      </Context>
     </BrowserRouter>
     
   )
