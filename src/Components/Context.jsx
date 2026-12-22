@@ -21,7 +21,7 @@ const Context = ({ children }) => {
 
         setTimeout(() => {
             setToast(null);
-        }, 3000);
+        }, 1000);
     }
 
     const addToCart = (product) => {
