@@ -4,7 +4,7 @@ import { Link } from "react-router";
 import { AllContext } from "./Context";
 
 export default function Cart() {
-  const {cart,increaseCart,decreaseCart, clearCart} = useContext(AllContext);
+  const {cart,increaseCart,decreaseCart, clearCart,removeItem,toast} = useContext(AllContext);
 
   const total = cart.reduce((total, item)=> total + (item.price * item.quantity), 0);
   const delivery = 99;
@@ -38,7 +38,9 @@ export default function Cart() {
               </h2>
 
               <button className="text-sm text-[#FF4FA3] hover:text-[#E60073]"
-              onClick={()=>clearCart()}
+              onClick={()=>{
+                cart.length > 0 && clearCart()
+              }}
               >
                 Remove All
               </button>
@@ -83,7 +85,10 @@ export default function Cart() {
                       >+</button>
                     </div>
 
-                    <button className="text-sm text-[#999] transition hover:text-red-500">
+                    <button className="text-sm text-[#999] transition hover:text-red-500"
+                    onClick={()=>{removeItem(item.id)
+                    }}
+                    >
                       Remove
                     </button>
                   </div>
@@ -134,6 +139,11 @@ export default function Cart() {
 
         </div>
       </div>
+
+      <div className={`${toast?.type=="error" ? "bg-red-500" : "bg-green-700"} min-w-30 transition-all  duration-300 ease-out flex items-center justify-center p-5 px-7 rounded-full fixed z-100 bottom-8 left-8
+          ${toast?.open ? "opacity-100 translate-y-0" : "opacity-0 translate-y-100"}`}>
+            <h2 className='text-xl  text-white'>{toast?.msg}</h2>
+          </div>
     </main>
   );
 }

@@ -1,4 +1,5 @@
 
+import { useRef } from "react";
 import { Link } from "react-router";
 
 const services = [
@@ -47,6 +48,13 @@ const services = [
 ];
 
 export default function Services() {
+    const serviceContainer = useRef(null)
+         function scrollToSer(){
+          serviceContainer.current?.scrollIntoView({
+        behavior: "smooth",
+        block: "start",     
+      });
+          }
   return (
     <main className="overflow-hidden bg-[#FFF0F6] text-[#1a1a1a]">
 
@@ -76,12 +84,12 @@ export default function Services() {
             </p>
 
             <div className="mt-9 flex  gap-2">
-              <Link
-                to="/services#services"
+              <button
+                onClick={()=>scrollToSer()}
                 className="rounded-full bg-[#FF4FA3] px-8 py-4 text-sm font-semibold text-white transition hover:-translate-y-1 hover:bg-[#1a1a1a]"
               >
                 Explore Services ↗
-              </Link>
+              </button>
 
               <Link
                 to="/contact"
@@ -125,7 +133,7 @@ export default function Services() {
       </section>
 
       {/* Services */}
-      <section id="services" className="bg-[#111111] px-6 py-24 text-white">
+      <section id="services" ref={serviceContainer} className="bg-[#111111] px-6 py-24 text-white">
         <div className="mx-auto max-w-7xl">
 
           <div className="mb-16 flex flex-col justify-between gap-8 md:flex-row md:items-end">

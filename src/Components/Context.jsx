@@ -25,11 +25,13 @@ const Context = ({ children }) => {
     }
 
     const addToCart = (product) => {
+          showToast("Product added...")
+
         setcart((prev) => {
             const existProduct = prev.find(prod => prod.id == product.id);
 
             if (existProduct) {
-                showToast("Product already is in cart....")
+                showToast("Product already is in cart....","error")
                 
             return prev
             }
@@ -57,10 +59,16 @@ const Context = ({ children }) => {
 
     const clearCart = ()=>{
         setcart([]);
+        showToast("Cart Cleared!")
+    }
+
+    const removeItem = (id)=>{
+        setcart((prev)=>prev.filter((item)=>item.id !== id));
+        showToast("product removed!")
     }
 
     return (
-        <AllContext value={{ cart, addToCart, Products, toast, setToast, increaseCart,decreaseCart,clearCart }}>
+        <AllContext value={{ cart, addToCart, Products, toast, setToast, increaseCart,decreaseCart,clearCart,removeItem }}>
             {children}
         </AllContext>
     )

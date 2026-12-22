@@ -77,7 +77,7 @@ const PopularProduct = () => {
           </div>
           </div>
           
-          <div className={`bg-green-700 min-w-30 transition-all  duration-300 ease-out flex items-center justify-center p-5 px-7 rounded-full fixed z-100 bottom-8 right-8
+         <div className={`${toast?.type=="error" ? "bg-red-500" : "bg-green-700"} min-w-30 transition-all  duration-300 ease-out flex items-center justify-center p-5 px-7 rounded-full fixed z-100 bottom-8 right-8
           ${toast?.open ? "opacity-100 translate-y-0" : "opacity-0 translate-y-100"}`}>
             <h2 className='text-xl  text-white'>{toast?.msg}</h2>
           </div>

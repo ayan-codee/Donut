@@ -1,5 +1,5 @@
 
-import { useContext, useState } from "react";
+import { useContext, useRef, useState } from "react";
 import { Link } from "react-router";
 import { AllContext } from "../Context";
 
@@ -8,7 +8,7 @@ const categories = ["All", "Chocolate", "Fruity", "Special"];
 export default function Products() {
   const [activeCategory, setActiveCategory] = useState("All");
 
-  const {addToCart, Products, toast,showToast} = useContext(AllContext);
+  const {addToCart, Products, toast, showToast} = useContext(AllContext);
 
   const filteredProducts =
     activeCategory === "All"
@@ -16,6 +16,14 @@ export default function Products() {
       : Products.filter(
           (product) => product.category === activeCategory
         );
+
+        const prodContainer = useRef(null)
+       function scrollToProd(){
+        prodContainer.current?.scrollIntoView({
+      behavior: "smooth",
+      block: "start",     
+    });
+        }
 
   return (
     <main className="overflow-hidden bg-[#FFF0F6] text-[#2D2D2D]">
@@ -48,12 +56,12 @@ export default function Products() {
             </p>
 
             <div className="mt-9 flex flex-wrap items-center gap-4">
-              <Link
-                to="/products#products"
+              <button
+                onClick={()=>scrollToProd()}
                 className="rounded-full bg-[#FF4FA3] px-8 py-4 text-sm font-semibold text-white transition hover:-translate-y-1 hover:bg-[#2D2D2D]"
               >
                 Explore Collection ↗
-              </Link>
+              </button>
 
               <Link
                 to="/about"
@@ -85,7 +93,7 @@ export default function Products() {
       </section>
 
       {/* Products */}
-      <section id="products" className="bg-white px-6 py-24">
+      <section id="products" ref={prodContainer} className="bg-white px-6 py-24">
         <div className="mx-auto max-w-7xl">
 
           <div className="flex flex-col justify-between gap-8 sm:flex-row sm:items-end">
@@ -176,7 +184,9 @@ export default function Products() {
 
                 <button
                   type="button"
-                  onClick={() => addToCart(product)}
+                  onClick={() =>{ 
+                    addToCart(product)
+                    }}
                   className="mt-5 w-full rounded-full border border-[#2D2D2D]/15 py-3 text-sm font-semibold transition hover:border-[#FF4FA3] hover:bg-[#FF4FA3] hover:text-white"
                 >
                   Add to Cart
@@ -193,12 +203,10 @@ export default function Products() {
 
         </div>
       </section>
-       <div className={`bg-green-700 min-w-30 transition-all  duration-300 ease-out flex items-center justify-center p-5 px-7 rounded-full fixed z-100 bottom-8 right-8
+       <div className={`${toast?.type=="error" ? "bg-red-500" : "bg-green-700"} min-w-30 transition-all  duration-300 ease-out flex items-center justify-center p-5 px-7 rounded-full fixed z-100 bottom-8 right-8
           ${toast?.open ? "opacity-100 translate-y-0" : "opacity-0 translate-y-100"}`}>
             <h2 className='text-xl  text-white'>{toast?.msg}</h2>
           </div>
-
-   
     </main>
   );
 }
