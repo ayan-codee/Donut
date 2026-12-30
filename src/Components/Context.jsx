@@ -1,4 +1,4 @@
-import React, { createContext, useEffect, useState } from 'react'
+import React, { createContext, useEffect, useRef, useState } from 'react'
 import Products from '../Data/Products.json';
 
 export const AllContext = createContext();
@@ -14,16 +14,19 @@ const Context = ({ children }) => {
         localStorage.setItem("donut-cart", JSON.stringify(cart));
     },[cart])
 
-    const [toast, setToast] = useState(null);
+  const [toast, setToast] = useState(null);
+const toastTimer = useRef(null);
 
-    const showToast = (msg, type = "success")=>{
-        setToast({msg, type, open: true});
+const showToast = (msg, type = "success") => {
 
-        setTimeout(() => {
-            setToast(null);
-        }, 1000);
-    }
+    clearTimeout(toastTimer.current);
 
+    setToast({ msg, type, open: true });
+
+    toastTimer.current = setTimeout(() => {
+        setToast(null);
+    }, 2000);
+};
     const addToCart = (product) => {
           showToast("Product added...")
 

@@ -11,6 +11,7 @@ import Scroller from './Components/Scroller'
 import Cart from './Components/Cart'
 import Context from './Components/Context'
 import Preloader from './Components/Preloader'
+import Checkout from './Components/Checkout'
 
 const App = () => {
   return (
@@ -26,6 +27,8 @@ const App = () => {
                 <Route path='/services' element={<Services/>}/>
                 <Route path='/contact' element={<Contact/>}/>
                 <Route path='/cart' element={<Cart/>}/>
+                <Route path='/checkout' element={<Checkout/>}/>
+
               </Routes>
         <Footer/>
       </Context>

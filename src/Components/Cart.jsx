@@ -4,9 +4,9 @@ import { Link } from "react-router";
 import { AllContext } from "./Context";
 
 export default function Cart() {
-  const {cart,increaseCart,decreaseCart, clearCart,removeItem,toast} = useContext(AllContext);
+  const { cart, increaseCart, decreaseCart, clearCart, removeItem, toast } = useContext(AllContext);
 
-  const total = cart.reduce((total, item)=> total + (item.price * item.quantity), 0);
+  const total = cart.reduce((total, item) => total + (item.price * item.quantity), 0);
   const delivery = 99;
 
   return (
@@ -38,9 +38,9 @@ export default function Cart() {
               </h2>
 
               <button className="text-sm text-[#FF4FA3] hover:text-[#E60073]"
-              onClick={()=>{
-                cart.length > 0 && clearCart()
-              }}
+                onClick={() => {
+                  cart.length > 0 && clearCart()
+                }}
               >
                 Remove All
               </button>
@@ -77,17 +77,18 @@ export default function Cart() {
                   <div className="flex items-center justify-between sm:flex-col sm:items-end sm:gap-7">
                     <div className="flex items-center gap-4 rounded-full border border-[#eee] px-4 py-2">
                       <button className="text-[#777]"
-                    onClick={()=>decreaseCart(item.id)}
+                        onClick={() => decreaseCart(item.id)}
                       >−</button>
                       <span className="text-sm">{item.quantity}</span>
                       <button className="text-[#777]"
-                      onClick={()=> increaseCart(item.id)}
+                        onClick={() => increaseCart(item.id)}
                       >+</button>
                     </div>
 
                     <button className="text-sm text-[#999] transition hover:text-red-500"
-                    onClick={()=>{removeItem(item.id)
-                    }}
+                      onClick={() => {
+                        removeItem(item.id)
+                      }}
                     >
                       Remove
                     </button>
@@ -129,21 +130,22 @@ export default function Cart() {
                 </div>
               </div>
             </div>
+            <Link to="/checkout">
+              <button className="mt-8 w-full rounded-full bg-[#FF4FA3] py-4 font-semibold text-white transition hover:bg-[#E60073]">
+                Proceed to Checkout →
+              </button>
+            </Link>
 
-            <button className="mt-8 w-full rounded-full bg-[#FF4FA3] py-4 font-semibold text-white transition hover:bg-[#E60073]">
-              Proceed to Checkout →
-            </button>
 
-          
           </aside>
 
         </div>
       </div>
 
-      <div className={`${toast?.type=="error" ? "bg-red-500" : "bg-green-700"} min-w-30 transition-all  duration-300 ease-out flex items-center justify-center p-5 px-7 rounded-full fixed z-100 bottom-8 left-8
+      <div className={`${toast?.type == "error" ? "bg-red-500" : "bg-green-700"} min-w-30 transition-all  duration-300 ease-out flex items-center justify-center p-5 px-7 rounded-full fixed z-100 bottom-8 left-8
           ${toast?.open ? "opacity-100 translate-y-0" : "opacity-0 translate-y-100"}`}>
-            <h2 className='text-xl  text-white'>{toast?.msg}</h2>
-          </div>
+        <h2 className='text-xl  text-white'>{toast?.msg}</h2>
+      </div>
     </main>
   );
 }
