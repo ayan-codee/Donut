@@ -10,11 +10,13 @@ import Contact from './Components/Contact/Contact'
 import Scroller from './Components/Scroller'
 import Cart from './Components/Cart'
 import Context from './Components/Context'
+import Preloader from './Components/Preloader'
 
 const App = () => {
   return (
    <BrowserRouter>
    <Context>
+    <Preloader/>
       <Scroller/>
        <Navbar/>
               <Routes>
