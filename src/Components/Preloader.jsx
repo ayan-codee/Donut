@@ -37,7 +37,7 @@ useEffect(() => {
       <img
         src="images/donut1.png"
         alt="Loading"
-        className="w-60 h-60 object-contain animate-spin"
+        className="h-[15vw] object-contain animate-spin"
       />nut
         </h1>
     </div>

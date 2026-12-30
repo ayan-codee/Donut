@@ -71,7 +71,7 @@ const showToast = (msg, type = "success") => {
     }
 
     return (
-        <AllContext value={{ cart, addToCart, Products, toast, setToast, increaseCart,decreaseCart,clearCart,removeItem }}>
+        <AllContext value={{ cart,setcart, addToCart, Products, toast, setToast, increaseCart,decreaseCart,clearCart,removeItem }}>
             {children}
         </AllContext>
     )

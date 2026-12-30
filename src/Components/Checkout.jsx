@@ -5,7 +5,7 @@ import { AllContext } from "./Context";
 
 export default function Checkout() {
 
-  const { cart, toast } = useContext(AllContext);
+  const { cart, clearCart } = useContext(AllContext);
 
   const [form, setForm] = useState({
     name: "",
@@ -35,13 +35,7 @@ export default function Checkout() {
 
     if (cart.length === 0) return;
 
-    console.log("Order Details:", {
-      customer: form,
-      products: cart,
-      subtotal,
-      delivery,
-      total
-    });
+        clearCart();
 
     alert("Order details submitted!");
   };
